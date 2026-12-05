@@ -46,10 +46,12 @@ Files: src/vla_bridge/cli.py, scripts/generate_visuals.py, assets/*, README.md, 
 - [x] Generate figures using live inference and actual measured safety benchmark; save metrics JSON.
 - [x] Write bilingual docs with architecture, embedded assets, timings, templates and limitations.
 - [x] Review and run pytest -v, python scripts/generate_visuals.py, CLI demo/safety/profile sequentially.
-- [ ] Initialize/connect Git, commit and push without overwriting remote history.
+- [x] Initialize/connect Git, commit and push without overwriting remote history.
 
 ## Execution ledger
 - Empty designated workspace; implemented in place as requested; no existing branch to protect.
 - Environment: Python 3.14.4 with all required libraries already installed; default torch CPU thread count 20, demo will explicitly select one thread.
 - Initial GitHub HTTPS request timed out. Retry after local validation; never claim push without confirmation.
-- Native session execution (no subagent tool available); final review will be an explicit self-review.
+- Native session execution (no subagent tool available); final review completed as an explicit self-review, recorded in docs/verification.md.
+- Acceptance: 24 tests passed; three genuine 220-DPI PNGs generated; all CLI commands passed; Ruff/mypy passed; wheel and sdist built with checkpoint confirmed.
+- Remote: initial implementation commit bae2bce pushed to origin/main; remote SHA verified equal to local SHA. GitHub CI run 47501552387 queued at verification time.
