@@ -1,0 +1,44 @@
+{
+  "python": "3.14.4",
+  "torch": "2.11.0+cu128",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "device": "cpu",
+  "torch_threads": 1,
+  "warmup_steps_excluded": 5,
+  "measured_steps": 44,
+  "stage_mean_ms": {
+    "visual_encode": 0.3505681818181819,
+    "fusion": 0.20037727272727276,
+    "action_decode": 0.11430681818181818,
+    "safety_check": 0.35057727272727274
+  },
+  "end_to_end_p50_ms": 1.20615,
+  "end_to_end_p95_ms": 1.3773,
+  "scope": "CPU warm action step: adapter, validation, grounding, safety, simulated execute.",
+  "seed": 7,
+  "guarded_steps": 49,
+  "rollbacks": 1,
+  "final_object_error_m": 0.020277127465246028,
+  "safety_benchmark": {
+    "unsafe_samples": 200,
+    "benign_samples": 200,
+    "unsafe_interception_rate": 1.0,
+    "benign_false_positive_rate": 0.0,
+    "caught_by_category": {
+      "overspeed": 50,
+      "workspace": 50,
+      "collision": 50,
+      "confidence": 50
+    },
+    "swept_collision_blocked": true,
+    "scope": "Seeded synthetic fixtures; modified or blocked counts as intercepted."
+  },
+  "ablation": {
+    "disabled": [
+      "lift_phase_interlock",
+      "collision_filter"
+    ],
+    "proposals_blocked_by_nominal_filter": 4
+  }
+}

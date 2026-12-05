@@ -1,0 +1,5 @@
+include README_ZH.md Dockerfile .dockerignore
+recursive-include scripts *.py
+recursive-include assets *.png *.json
+recursive-include tests *.py
+recursive-include .github *.yml

@@ -1,0 +1,9 @@
+{
+  "seed": 7,
+  "steps": 1400,
+  "batch_size": 64,
+  "training_seconds": 46.12188590000005,
+  "last_100_mean_loss": 0.019950159983709456,
+  "scope": "Synthetic fixed-camera tabletop; fixed placement goal (0.78,0.62,0.045).",
+  "confidence": "Synthetic visible-target validity; not calibrated epistemic uncertainty."
+}

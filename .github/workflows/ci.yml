@@ -1,0 +1,41 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '${{ matrix.python }}'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check src scripts tests
+      - run: mypy src/vla_bridge
+      - run: pytest -v
+      - run: python scripts/generate_visuals.py
+      - run: vla-bridge demo --inject-timeout
+      - run: vla-bridge safety
+      - run: vla-bridge profile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inference-artifacts-py${{ matrix.python }}
+          path: |
+            assets/*.png
+            assets/*.json
+            artifacts/*.json
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t vla-agent-bridge .
+      - run: docker run --rm vla-agent-bridge
